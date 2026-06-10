@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AID Math Explorer | Mr. Akram</title>
+    <style>
+        :root {
+            --bg: #0a0f1a;
+            --card: #111b2a;
+            --emerald: #2ecc71;
+            --emerald-light: #5dfc9e;
+            --purple: #8e44ad;
+            --purple-light: #c39bdb;
+            --gold: #e6b84c;
+            --gold-light: #f5d78c;
+            --coral: #e8735a;
+            --text: #e8e8e8;
+            --text-secondary: #b0b8c6;
+            --font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --radius: 18px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: radial-gradient(ellipse at 30% 20%, #1a2a3a 0%, #0a0f1a 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 720px;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: fadeSlideIn 0.5s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            70% {
+                transform: scale(0.94);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            50% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-4px);
+            }
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-40px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(130px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0.6);
+                opacity: 0.4;
+            }
+        }
+        @keyframes popBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+        @keyframes shimmerGreen {
+            0%,
+            100% {
+                background-position: -200% center;
+            }
+            50% {
+                background-position: 200% center;
+            }
+        }
+        .logo-aid {
+            font-size: 3em;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, #2ecc71, #5dfc9e, #27ae60, #5dfc9e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGreen 3s ease infinite;
+            display: inline-block;
+        }
+        .logo-compass {
+            font-size: 2.5em;
+            display: inline-block;
+            margin: 0 8px;
+        }
+        .logo-subtitle {
+            font-size: 0.85em;
+            color: #b0b8c6;
+            letter-spacing: 2px;
+            margin-top: -6px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+        .logo-subtitle span {
+            color: var(--emerald-light);
+            font-weight: 700;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            font-family: var(--font);
+            margin: 6px;
+            outline: none;
+        }
+        .btn-emerald {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #0a0f1a;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+        }
+        .btn-emerald:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(46, 204, 113, 0.5);
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, #8e44ad, #732d91);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--emerald);
+            color: var(--emerald-light);
+        }
+        .btn-outline:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            border-radius: 22px;
+        }
+        .input-name {
+            width: 100%;
+            max-width: 350px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 1.2em;
+            text-align: center;
+            font-family: var(--font);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .input-name:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        @media (max-width: 500px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo-aid {
+                font-size: 2.2em;
+            }
+            .screen {
+                padding: 20px 12px;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.95em;
+            }
+        }
+        .topic-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 16px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .topic-card:hover {
+            border-color: var(--emerald);
+            background: rgba(46, 204, 113, 0.08);
+            transform: translateY(-3px);
+        }
+        .topic-card:active {
+            transform: scale(0.95);
+        }
+        .topic-num {
+            font-size: 0.75em;
+            color: var(--emerald-light);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .topic-title {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-badge {
+            background: var(--emerald);
+            color: #0a0f1a;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-weight: 800;
+        }
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 10px;
+            transition: width 0.4s;
+        }
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin: 14px 0;
+            color: #fff;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        @media (max-width: 420px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+        .option-btn {
+            padding: 16px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e0e0e0;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            font-family: var(--font);
+        }
+        .option-btn:hover {
+            border-color: var(--emerald-light);
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .option-btn.correct-flash {
+            border-color: var(--emerald) !important;
+            background: rgba(46, 204, 113, 0.25) !important;
+            animation: pulse 0.5s;
+        }
+        .option-btn.wrong-flash {
+            border-color: var(--coral) !important;
+            background: rgba(232, 115, 90, 0.25) !important;
+            animation: shake 0.5s;
+        }
+        .option-btn:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .feedback-msg {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 8px 0;
+            min-height: 28px;
+        }
+        .feedback-msg.correct {
+            color: #2ecc71;
+        }
+        .feedback-msg.wrong {
+            color: #e8735a;
+        }
+        .step-by-step {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin: 10px 0;
+            text-align: left;
+            font-size: 0.9em;
+            color: #c0c6d4;
+            line-height: 1.6;
+            border-left: 3px solid var(--emerald);
+        }
+        .mini-game-area {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            margin: 10px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+        }
+        .bubble,
+        .gem-item,
+        .star-item {
+            position: absolute;
+            font-size: 2.8em;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 2;
+        }
+        .bubble,
+        .gem-item,
+        .star-item {
+            animation: floatUp linear forwards;
+        }
+        .bubble:active,
+        .gem-item:active,
+        .star-item:active {
+            transform: scale(1.4);
+        }
+        .bubble.popped,
+        .gem-item.popped,
+        .star-item.popped {
+            animation: popBurst 0.35s ease forwards;
+            pointer-events: none;
+        }
+        .mini-timer {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-weight: 800;
+            font-size: 1.4em;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .mini-score-pop {
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--emerald-light);
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .certificate {
+            background: linear-gradient(135deg, #111b2a, #1a2a3a);
+            border: 4px double var(--emerald);
+            border-radius: var(--radius);
+            padding: 24px 18px;
+            text-align: center;
+            position: relative;
+            color: #fff;
+        }
+        .certificate h2 {
+            font-size: 1.7em;
+            color: var(--emerald-light);
+        }
+        .student-name {
+            font-size: 2em;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        .cert-score {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+        .signature {
+            margin-top: 18px;
+            font-style: italic;
+            color: #b0b8c6;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 12px;
+        }
+        .signature strong {
+            color: var(--emerald-light);
+            font-size: 1.3em;
+            font-style: normal;
+            letter-spacing: 2px;
+        }
+        .leaderboard {
+            margin: 14px 0;
+            text-align: left;
+        }
+        .lb-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .lb-row.gold-row {
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.25);
+        }
+        .lb-row.silver-row {
+            background: rgba(180, 180, 190, 0.08);
+            border: 1px solid rgba(180, 180, 190, 0.2);
+        }
+        .lb-row.bronze-row {
+            background: rgba(180, 130, 80, 0.08);
+            border: 1px solid rgba(180, 130, 80, 0.2);
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall 1.2s ease-in forwards;
+            font-size: 1.5em;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Welcome Screen -->
+        <div class="screen active" id="screenWelcome">
+            <div style="margin-bottom:8px;">
+                <span class="logo-compass">🧭</span>
+                <span class="logo-aid">AID</span>
+                <span class="logo-compass">🗺️</span>
+            </div>
+            <div class="logo-subtitle">Math Explorer · with <span>Mr. Akram</span></div>
+            <p style="font-size:1.05em;color:#b0b8c6;margin:14px 0;">🔢 Exponents · GCF & LCM · Algebra Basics</p>
+            <p style="font-size:0.85em;color:#666;margin:6px 0;">Simple challenges to build your math skills!</p>
+            <button class="btn btn-emerald" id="btnStartAdventure">🚀 Begin Exploring</button>
+        </div>
+
+        <!-- Name Entry Screen -->
+        <div class="screen" id="screenNameEntry">
+            <div style="font-size:2em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span> 🗺️</div>
+            <div class="logo-subtitle">with <span>Mr. Akram</span></div>
+            <h3 style="color:#e0e0e0;margin:12px 0;">What's your name, Explorer? 🧭</h3>
+            <input type="text" class="input-name" id="studentNameInput" placeholder="Your Name Here..." maxlength="30" autocomplete="off">
+            <div style="margin-top:18px;"><button class="btn btn-emerald" id="btnConfirmName">Let's Explore! 🗺️</button></div>
+            <p id="nameError" style="color:#e8735a;font-size:0.85em;min-height:20px;margin-top:6px;"></p>
+        </div>
+
+        <!-- Topics Screen -->
+        <div class="screen" id="screenTopics">
+            <div style="font-size:1.4em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span></div>
+            <div class="logo-subtitle">Welcome, <span id="displayNameTopics"></span>!</div>
+            <h3 style="color:#e0e0e0;margin:10px 0;">Choose Your Topic 📚</h3>
+            <div class="topics-grid" id="topicsGrid"></div>
+            <button class="btn btn-outline btn-sm" id="btnChangeName" style="margin-top:16px;">↩ Change Name</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="screenQuiz">
+            <div class="quiz-header">
+                <span class="score-badge">⭐ <span id="quizScore">0</span>/10</span>
+                <span class="question-counter">Q<span id="qNum">1</span>/10</span>
+                <span style="color:#b0b8c6;font-size:0.85em;" id="quizTopicLabel"></span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%;"></div></div>
+            <div class="question-text" id="questionText"></div>
+            <div id="mcOptions" class="options-grid"></div>
+            <div class="feedback-msg" id="feedbackMsg"></div>
+            <div class="step-by-step hidden" id="stepByStep"></div>
+            <button class="btn btn-purple btn-sm hidden" id="nextBtn">Next Question ➡</button>
+        </div>
+
+        <!-- Mini Game Screen -->
+        <div class="screen" id="screenMiniGame">
+            <h3 style="color:#fff;letter-spacing:2px;" id="miniGameTitle">🎈 Mini Game! 🎈</h3>
+            <p style="color:#b0b8c6;" id="miniGameDesc">Catch as many as you can!</p>
+            <div class="mini-game-area" id="miniGameArea">
+                <span class="mini-timer" id="miniTimer">15s</span>
+                <span class="mini-score-pop">💥 <span id="miniPopCount">0</span></span>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="screenResults">
+            <h2 style="color:var(--emerald-light);">🗺️ Expedition Complete! 🗺️</h2>
+            <p style="font-size:1.3em;">Your Score: <strong style="color:var(--emerald);font-size:1.8em;" id="resultsScore"></strong></p>
+            <div class="leaderboard" id="leaderboardArea"></div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnRetry">🔄 Retry Topic</button>
+                <button class="btn btn-purple btn-sm" id="btnAllTopics">📚 All Topics</button>
+                <button class="btn btn-outline btn-sm" id="btnViewCertificate">🎓 Certificate</button>
+                <button class="btn btn-outline btn-sm" id="btnHome">🏠 Home</button>
+            </div>
+        </div>
+
+        <!-- Certificate Screen -->
+        <div class="screen" id="screenCertificate">
+            <div class="certificate" id="certificateContent">
+                <h2>🏆 Certificate of Achievement 🏆</h2>
+                <p>This certifies that the explorer</p>
+                <div class="student-name" id="certStudentName"></div>
+                <p>conquered the math terrain with a score of</p>
+                <div class="cert-score" id="certScore"></div>
+                <p>out of 10!</p>
+                <div class="signature">
+                    Signed,<br><strong>Mr. Akram</strong><br>
+                    <span style="font-size:0.7em;">AID Math Explorer Academy</span>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnPrint">🖨️ Print / Save</button>
+                <button class="btn btn-outline btn-sm" id="btnBackToResults">↩ Back to Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== AUDIO ====================
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+            function ensureAudio() { if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+            function playTone(freq, type, duration, vol = 0.14, rampDown = true) {
+                try {
+                    ensureAudio();
+                    const t = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(vol, t);
+                    if (rampDown) gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(t); osc.stop(t + duration);
+                } catch (e) {}
+            }
+            function soundCorrect() { playTone(600, 'triangle', 0.15, 0.18); setTimeout(() => playTone(750, 'triangle', 0.15, 0.18), 100); setTimeout(() => playTone(900, 'triangle', 0.2, 0.3), 200); }
+            function soundWrong() { playTone(180, 'sawtooth', 0.2, 0.1); setTimeout(() => playTone(140, 'sawtooth', 0.22, 0.22), 100); }
+            function soundPop() { playTone(700, 'triangle', 0.05, 0.12); setTimeout(() => playTone(450, 'triangle', 0.05, 0.1), 40); }
+            function soundCheer() { [600, 750, 900, 1100].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.18, 0.2), i * 100)); }
+
+            // ==================== STATE ====================
+            let studentName = '';
+            let currentTopicIndex = -1;
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let answered = false;
+            let miniGameActive = false;
+            let miniInterval = null, spawnInterval = null;
+            let miniPopCount = 0, miniTimerSec = 15;
+
+            // ==================== SCREENS ====================
+            function showScreen(id) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const el = document.getElementById(id);
+                if (el) { el.classList.add('active'); el.style.animation = 'none'; el.offsetHeight; el.style.animation = 'fadeSlideIn 0.5s ease'; }
+            }
+            function goToNameEntry() { document.getElementById('studentNameInput').value = ''; document.getElementById('nameError').textContent = ''; showScreen('screenNameEntry'); setTimeout(() => document.getElementById('studentNameInput').focus(), 400); }
+            function confirmName() {
+                const name = document.getElementById('studentNameInput').value.trim();
+                const err = document.getElementById('nameError');
+                if (!name || name.length < 2) { err.textContent = 'Please enter a valid name (at least 2 letters).'; return; }
+                studentName = name; err.textContent = ''; goToTopics();
+            }
+            function goToTopics() { document.getElementById('displayNameTopics').textContent = studentName; buildTopicsGrid(); showScreen('screenTopics'); }
+            function goBackToWelcome() { studentName = ''; currentTopicIndex = -1; showScreen('screenWelcome'); }
+
+            // ==================== TOPICS & QUESTIONS ====================
+            const topics = [
+                { id: '3-1', title: 'Understand & Represent Exponents', icon: '🔢', num: '3-1' },
+                { id: '3-2', title: 'Find GCF & LCM', icon: '🧩', num: '3-2' },
+                { id: '3-3', title: 'Write & Evaluate Numerical Expressions', icon: '📝', num: '3-3' },
+                { id: '3-4', title: 'Write Algebraic Expressions', icon: '✍️', num: '3-4' },
+                { id: '3-5', title: 'Evaluate Algebraic Expressions', icon: '🧮', num: '3-5' },
+                { id: '3-6', title: 'Generate Equivalent Expressions', icon: '🔄', num: '3-6' },
+                { id: '3-7', title: 'Simplify Algebraic Expressions', icon: '✨', num: '3-7' },
+            ];
+
+            const allQuestions = {
+                '3-1': [
+                    { q: 'What is 2³?', opts: ['6', '8', '9', '5'], correct: 1, expl: '2³ = 2 × 2 × 2 = 8. The exponent tells us to multiply 2 three times.' },
+                    { q: 'How do you write 10 × 10 × 10 × 10 using exponents?', opts: ['10⁴', '4¹⁰', '10×4', '40'], correct: 0, expl: 'Four 10s multiplied: 10⁴. The exponent is 4.' },
+                    { q: 'What is the value of 5²?', opts: ['10', '25', '7', '15'], correct: 1, expl: '5² = 5 × 5 = 25.' },
+                    { q: 'Which of these equals 3⁰?', opts: ['0', '1', '3', 'undefined'], correct: 1, expl: 'Any number (except 0) to the power of 0 equals 1.' },
+                    { q: 'What is 4³?', opts: ['12', '64', '81', '7'], correct: 1, expl: '4³ = 4 × 4 × 4 = 16 × 4 = 64.' },
+                    { q: 'Simplify: 10²', opts: ['100', '20', '10', '2'], correct: 0, expl: '10² = 10 × 10 = 100.' },
+                    { q: 'What does 6² equal?', opts: ['36', '12', '8', '24'], correct: 0, expl: '6² = 6 × 6 = 36.' },
+                    { q: 'Write 3 × 3 × 3 × 3 × 3 using an exponent.', opts: ['3⁵', '5³', '3×5', '15'], correct: 0, expl: 'Five 3s multiplied = 3⁵.' },
+                    { q: 'What is 2⁰?', opts: ['0', '1', '2', '10'], correct: 1, expl: 'Any non-zero number to the 0 power is 1.' },
+                    { q: 'Evaluate 1⁷', opts: ['7', '1', '0', '14'], correct: 1, expl: '1 raised to any power is always 1.' },
+                ],
+                '3-2': [
+                    { q: 'What is the GCF of 12 and 18?', opts: ['6', '2', '3', '9'], correct: 0, expl: 'Factors of 12: 1,2,3,4,6,12. Factors of 18: 1,2,3,6,9,18. Greatest common is 6.' },
+                    { q: 'Find the LCM of 4 and 6.', opts: ['12', '24', '2', '10'], correct: 0, expl: 'Multiples of 4: 4,8,12,16… Multiples of 6: 6,12,18… The first common is 12.' },
+                    { q: 'GCF of 15 and 25?', opts: ['5', '10', '3', '1'], correct: 0, expl: 'Factors of 15: 1,3,5,15. Factors of 25: 1,5,25. GCF = 5.' },
+                    { q: 'LCM of 3 and 7?', opts: ['21', '10', '14', '7'], correct: 0, expl: '3 and 7 are prime, so LCM = 3 × 7 = 21.' },
+                    { q: 'What is the GCF of 8 and 12?', opts: ['4', '2', '8', '6'], correct: 0, expl: '8: 1,2,4,8. 12: 1,2,3,4,6,12. GCF = 4.' },
+                    { q: 'LCM of 5 and 10?', opts: ['10', '15', '5', '50'], correct: 0, expl: '10 is a multiple of 5, so LCM = 10.' },
+                    { q: 'GCF of 9 and 27?', opts: ['9', '3', '1', '27'], correct: 0, expl: '27 ÷ 9 = 3, so 9 is a factor of 27. GCF = 9.' },
+                    { q: 'LCM of 6 and 8?', opts: ['24', '12', '48', '2'], correct: 0, expl: 'Multiples of 6: 6,12,18,24. Multiples of 8: 8,16,24. LCM = 24.' },
+                    { q: 'GCF of 20 and 30?', opts: ['10', '5', '2', '15'], correct: 0, expl: '20: 1,2,4,5,10,20. 30: 1,2,3,5,6,10,15,30. GCF = 10.' },
+                    { q: 'LCM of 2, 3, and 5?', opts: ['30', '15', '10', '6'], correct: 0, expl: 'All are prime, LCM = 2×3×5 = 30.' },
+                ],
+                '3-3': [
+                    { q: 'Simplify: 3 + 4 × 2', opts: ['11', '14', '10', '7'], correct: 0, expl: 'Order of operations: multiply before adding. 4×2=8, then 3+8=11.' },
+                    { q: 'Evaluate: (5 + 3) × 2', opts: ['16', '11', '10', '8'], correct: 0, expl: 'Parentheses first: 5+3=8, then 8×2=16.' },
+                    { q: 'What is 6² ÷ 4?', opts: ['9', '12', '3', '8'], correct: 0, expl: '6²=36, then 36÷4=9.' },
+                    { q: 'Evaluate: 10 − 2 × 3', opts: ['4', '24', '12', '8'], correct: 0, expl: 'Multiply first: 2×3=6, then 10−6=4.' },
+                    { q: 'What is the value of 2 × (3 + 5)?', opts: ['16', '11', '10', '8'], correct: 0, expl: 'Parentheses: 3+5=8, then 2×8=16.' },
+                    { q: 'Simplify: 4² − 7', opts: ['9', '5', '1', '16'], correct: 0, expl: '4²=16, then 16−7=9.' },
+                    { q: 'Evaluate: 12 ÷ (2 + 1)', opts: ['4', '6', '3', '8'], correct: 0, expl: 'Parentheses: 2+1=3, then 12÷3=4.' },
+                    { q: 'What is 5 + 5 × 5?', opts: ['30', '50', '10', '25'], correct: 0, expl: 'Multiply first: 5×5=25, then 5+25=30.' },
+                    { q: 'Evaluate: (8 − 3)²', opts: ['25', '10', '5', '6'], correct: 0, expl: 'Parentheses: 8−3=5, then 5²=25.' },
+                    { q: 'Simplify: 3 × 3 + 3 × 3', opts: ['18', '12', '9', '6'], correct: 0, expl: '3×3=9 twice, so 9+9=18.' },
+                ],
+                '3-4': [
+                    { q: 'Write an expression for "5 more than a number x".', opts: ['x + 5', '5x', 'x - 5', '5 - x'], correct: 0, expl: '"More than" means addition: x + 5.' },
+                    { q: 'Which expression means "3 times a number n"?', opts: ['3n', 'n + 3', '3/n', 'n³'], correct: 0, expl: 'Times means multiplication: 3n or 3×n.' },
+                    { q: 'Write "a number y decreased by 7" as an expression.', opts: ['y - 7', '7 - y', '7y', 'y + 7'], correct: 0, expl: 'Decreased by means subtraction: y − 7.' },
+                    { q: 'Which expression represents "twice a number w"?', opts: ['2w', 'w²', 'w + 2', 'w/2'], correct: 0, expl: 'Twice means 2 times the number: 2w.' },
+                    { q: 'Translate "the product of 4 and a number k" into algebra.', opts: ['4k', 'k/4', '4 + k', 'k - 4'], correct: 0, expl: 'Product means multiplication: 4k.' },
+                    { q: 'Write an expression for "10 divided by a number p".', opts: ['10/p', 'p/10', '10 - p', '10 + p'], correct: 0, expl: 'Divided by: 10 ÷ p = 10/p.' },
+                    { q: 'What does "7 less than a number m" look like?', opts: ['m - 7', '7 - m', '7m', 'm + 7'], correct: 0, expl: 'Less than: m − 7 (the number minus 7).' },
+                    { q: 'Choose the expression for "the sum of 8 and a number q".', opts: ['8 + q', '8q', '8 - q', 'q - 8'], correct: 0, expl: 'Sum means addition: 8 + q.' },
+                    { q: 'Which is "a number t squared"?', opts: ['t²', '2t', 't + 2', 't/2'], correct: 0, expl: 'Squared means to the power of 2: t².' },
+                    { q: 'Write "half of a number n" as an expression.', opts: ['n/2', '2n', 'n²', 'n + 2'], correct: 0, expl: 'Half means divided by 2: n/2.' },
+                ],
+                '3-5': [
+                    { q: 'Evaluate 2x + 3 when x = 4.', opts: ['11', '9', '10', '8'], correct: 0, expl: '2(4) + 3 = 8 + 3 = 11.' },
+                    { q: 'If a = 5, what is 3a − 2?', opts: ['13', '15', '10', '8'], correct: 0, expl: '3×5 − 2 = 15 − 2 = 13.' },
+                    { q: 'Evaluate y² + 1 for y = 3.', opts: ['10', '8', '7', '9'], correct: 0, expl: '3² + 1 = 9 + 1 = 10.' },
+                    { q: 'What is 4(m − 2) when m = 6?', opts: ['16', '8', '4', '12'], correct: 0, expl: '6−2=4, then 4×4=16.' },
+                    { q: 'Evaluate 10 − p for p = 3.', opts: ['7', '13', '3', '10'], correct: 0, expl: '10 − 3 = 7.' },
+                    { q: 'If x = 2, what is x³ + x?', opts: ['10', '8', '6', '4'], correct: 0, expl: '2³=8, then 8+2=10.' },
+                    { q: 'Evaluate 5k − 4 for k = 2.', opts: ['6', '5', '4', '10'], correct: 0, expl: '5×2 − 4 = 10 − 4 = 6.' },
+                    { q: 'What is (n + 1) ÷ 3 when n = 8?', opts: ['3', '2', '9', '6'], correct: 0, expl: '8+1=9, then 9÷3=3.' },
+                    { q: 'Evaluate 7t for t = 0.', opts: ['0', '7', '1', '14'], correct: 0, expl: '7 × 0 = 0.' },
+                    { q: 'If b = 4, find the value of b² − b.', opts: ['12', '8', '4', '0'], correct: 0, expl: '4²=16, 16−4=12.' },
+                ],
+                '3-6': [
+                    { q: 'Which expression is equivalent to 3(x + 2)?', opts: ['3x + 6', '3x + 2', 'x + 6', '3x + 5'], correct: 0, expl: 'Distribute: 3×x + 3×2 = 3x + 6.' },
+                    { q: 'Simplify: x + x + x', opts: ['3x', 'x³', 'x+3', '3+x'], correct: 0, expl: 'Adding three x\'s gives 3x.' },
+                    { q: 'Which is equivalent to 5(2y)?', opts: ['10y', '7y', '5y²', '10+y'], correct: 0, expl: '5 × 2y = 10y.' },
+                    { q: 'What is another way to write 4a + a?', opts: ['5a', '4a²', 'a⁴', '4+2a'], correct: 0, expl: '4a + 1a = 5a.' },
+                    { q: 'Choose the equivalent expression: 6(m − 1)', opts: ['6m − 6', '6m − 1', 'm − 6', '6m + 6'], correct: 0, expl: 'Distribute: 6×m − 6×1 = 6m − 6.' },
+                    { q: 'Which matches 2(3 + n)?', opts: ['6 + 2n', '5n', '6n', '2n + 3'], correct: 0, expl: '2×3 + 2×n = 6 + 2n.' },
+                    { q: 'Simplify: 7p − 3p', opts: ['4p', '10p', '7−3', '4'], correct: 0, expl: 'Like terms: 7p − 3p = 4p.' },
+                    { q: 'What is equivalent to 8y ÷ 2?', opts: ['4y', '8/y', '2y', 'y/4'], correct: 0, expl: '8y ÷ 2 = (8÷2)y = 4y.' },
+                    { q: 'Which expression equals 9k + 3k?', opts: ['12k', '9k²', '6k', '12+k'], correct: 0, expl: 'Add coefficients: 9+3 = 12, so 12k.' },
+                    { q: 'Find the equivalent of 4(3 + x) − 2.', opts: ['10 + 4x', '12x − 2', '4x + 10', '14x'], correct: 0, expl: '4×3=12, 4×x=4x, so 12+4x−2 = 10+4x.' },
+                ],
+                '3-7': [
+                    { q: 'Simplify: 2x + 5x', opts: ['7x', '10x', '7x²', '5x'], correct: 0, expl: 'Like terms: 2x + 5x = 7x.' },
+                    { q: 'Combine like terms: 3y + 4 + 2y', opts: ['5y + 4', '9y', '7y', '3y + 6'], correct: 0, expl: '3y + 2y = 5y, and keep +4.' },
+                    { q: 'Simplify: 6a − 2a + 1', opts: ['4a + 1', '4a − 1', '8a + 1', '6a + 1'], correct: 0, expl: '6a − 2a = 4a, then +1.' },
+                    { q: 'What is the simplified form of 8m + 3 − 2m?', opts: ['6m + 3', '10m + 3', '6m − 3', '8m + 1'], correct: 0, expl: '8m − 2m = 6m, keep +3.' },
+                    { q: 'Simplify: 4(2x + 1)', opts: ['8x + 4', '6x + 4', '8x + 1', '2x + 4'], correct: 0, expl: 'Distribute: 4×2x + 4×1 = 8x + 4.' },
+                    { q: 'Combine: 5n + 7 − 3n − 2', opts: ['2n + 5', '8n + 5', '2n + 9', '5n + 5'], correct: 0, expl: '5n−3n=2n, 7−2=5, so 2n+5.' },
+                    { q: 'Simplify: 9p − p + 4', opts: ['8p + 4', '9p + 3', '10p + 4', 'p + 4'], correct: 0, expl: '9p − 1p = 8p, then +4.' },
+                    { q: 'Which is the simplified form of 7 + 3(x − 2)?', opts: ['3x + 1', '3x + 5', '10x − 2', '7x − 2'], correct: 0, expl: '3(x−2)=3x−6, then 7−6=1, so 3x+1.' },
+                    { q: 'Simplify: 2(4y − 3) + 5', opts: ['8y − 1', '8y + 2', '6y − 1', '8y − 6'], correct: 0, expl: '2×4y=8y, 2×(−3)=−6, then +5 → 8y−1.' },
+                    { q: 'Combine like terms: 10k − 4k + 2k', opts: ['8k', '6k', '12k', '4k'], correct: 0, expl: '10 − 4 + 2 = 8, so 8k.' },
+                ],
+            };
+
+            function buildTopicsGrid() {
+                const grid = document.getElementById('topicsGrid');
+                grid.innerHTML = '';
+                topics.forEach((t, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'topic-card';
+                    card.innerHTML = `<div style="font-size:1.8em;margin-bottom:6px;">${t.icon}</div><div class="topic-num">Topic ${t.num}</div><div class="topic-title">${t.title}</div>`;
+                    card.addEventListener('click', () => startQuiz(i));
+                    grid.appendChild(card);
+                });
+            }
+
+            // ==================== QUIZ ====================
+            function startQuiz(topicIndex) {
+                currentTopicIndex = topicIndex;
+                currentQuestionIndex = 0;
+                score = 0;
+                answered = false;
+                miniGameActive = false;
+                document.getElementById('quizScore').textContent = '0';
+                document.getElementById('quizTopicLabel').textContent = 'Topic ' + topics[topicIndex].num;
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = '';
+                showScreen('screenQuiz');
+                renderQuestion();
+            }
+
+            function shuffleArray(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+                return a;
+            }
+
+            function renderQuestion() {
+                const topicId = topics[currentTopicIndex].id;
+                const qData = allQuestions[topicId][currentQuestionIndex];
+                answered = false;
+                document.getElementById('qNum').textContent = currentQuestionIndex + 1;
+                document.getElementById('questionText').textContent = qData.q;
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                const grid = document.getElementById('mcOptions');
+                grid.innerHTML = '';
+                const shuffled = shuffleArray(qData.opts);
+                qData._shuffledOpts = shuffled;
+                qData._shuffledCorrect = shuffled.indexOf(qData.opts[qData.correct]);
+                shuffled.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn'; btn.textContent = opt;
+                    btn.addEventListener('click', () => handleMCAnswer(i, qData));
+                    grid.appendChild(btn);
+                });
+            }
+
+            function handleMCAnswer(chosen, qData) {
+                if (answered) return;
+                answered = true;
+                const btns = document.querySelectorAll('#mcOptions .option-btn');
+                btns.forEach(b => b.disabled = true);
+                const isCorrect = (chosen === qData._shuffledCorrect);
+                const fb = document.getElementById('feedbackMsg');
+                const step = document.getElementById('stepByStep');
+                if (isCorrect) {
+                    score++; document.getElementById('quizScore').textContent = score;
+                    btns[chosen].classList.add('correct-flash');
+                    fb.textContent = ['⭐ Brilliant!','🎯 Perfect!','💪 Great job!','🔥 Nailed it!','✨ Wonderful!'][Math.floor(Math.random()*5)];
+                    fb.className = 'feedback-msg correct';
+                    soundCorrect(); spawnConfetti(); step.classList.add('hidden');
+                } else {
+                    btns[chosen].classList.add('wrong-flash');
+                    btns[qData._shuffledCorrect].classList.add('correct-flash');
+                    fb.textContent = ['Oh oh! Look at the steps below 👇','Almost! Here\'s how: 📝','No worries! Learn from this: 🔍'][Math.floor(Math.random()*3)];
+                    fb.className = 'feedback-msg wrong';
+                    soundWrong();
+                    step.classList.remove('hidden');
+                    step.innerHTML = '<strong>📝 Step by step:</strong><br>' + qData.expl.replace(/\n/g, '<br>');
+                }
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('nextBtn').focus();
+            }
+
+            function nextQuestion() {
+                currentQuestionIndex++;
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                if (currentQuestionIndex === 5 && !miniGameActive) {
+                    miniGameActive = true;
+                    startMiniGame();
+                    return;
+                }
+                if (currentQuestionIndex >= 10) { showResults(); return; }
+                renderQuestion();
+            }
+
+            function spawnConfetti() {
+                const emojis = ['⭐','✨','🌟','💫','🎉','🧭'];
+                for (let i=0;i<10;i++) {
+                    setTimeout(()=>{
+                        const p=document.createElement('span'); p.className='confetti-piece'; p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+                        p.style.left=Math.random()*90+'%'; p.style.top=Math.random()*25+'%'; document.body.appendChild(p);
+                        setTimeout(()=>p.remove(),1800);
+                    }, i*40);
+                }
+            }
+
+            // ==================== THREE MINI GAMES ====================
+            function startMiniGame() {
+                const games = ['bubbles', 'gems', 'stars'];
+                const pick = games[Math.floor(Math.random() * games.length)];
+                if (pick === 'bubbles') {
+                    document.getElementById('miniGameTitle').textContent = '🫧 Bubble Pop! 🫧';
+                    document.getElementById('miniGameDesc').textContent = 'Pop the floating bubbles!';
+                } else if (pick === 'gems') {
+                    document.getElementById('miniGameTitle').textContent = '💎 Gem Catch! 💎';
+                    document.getElementById('miniGameDesc').textContent = 'Tap the gems to collect them!';
+                } else {
+                    document.getElementById('miniGameTitle').textContent = '⭐ Star Shower! ⭐';
+                    document.getElementById('miniGameDesc').textContent = 'Catch the falling stars!';
+                }
+                miniPopCount = 0; miniTimerSec = 15;
+                document.getElementById('miniPopCount').textContent = '0';
+                document.getElementById('miniTimer').textContent = '15s';
+                const area = document.getElementById('miniGameArea');
+                area.querySelectorAll('.bubble,.gem-item,.star-item').forEach(el => el.remove());
+                showScreen('screenMiniGame');
+                if (miniInterval) clearInterval(miniInterval);
+                if (spawnInterval) clearInterval(spawnInterval);
+                miniInterval = setInterval(() => {
+                    miniTimerSec--;
+                    document.getElementById('miniTimer').textContent = miniTimerSec + 's';
+                    if (miniTimerSec <= 0) endMiniGame();
+                }, 1000);
+                const spawnFn = pick === 'bubbles' ? spawnBubble : (pick === 'gems' ? spawnGem : spawnStar);
+                spawnInterval = setInterval(spawnFn, 500);
+                setTimeout(spawnFn, 80); setTimeout(spawnFn, 250);
+            }
+
+            function spawnBubble() {
+                if (miniTimerSec <= 0) return;
+                const area = document.getElementById('miniGameArea');
+                const el = document.createElement('span'); el.className = 'bubble';
+                el.textContent = ['🫧','🫧','🫧','🔵','🟦'][Math.floor(Math.random()*5)];
+                el.style.left = Math.random()*82+'%'; el.style.bottom = '-60px';
+                el.style.fontSize = (2.5+Math.random()*2.8)+'em';
+                const dur = 2.8+Math.random()*3.5; el.style.animationDuration = dur+'s';
+                el.addEventListener('pointerdown', (e)=>{ e.preventDefault(); if(el.classList.contains('popped')) return; el.classList.add('popped'); miniPopCount++; document.getElementById('miniPopCount').textContent = miniPopCount; soundPop(); setTimeout(()=>el.remove(),300); });
+                area.appendChild(el);
+                setTimeout(()=>{ if(!el.classList.contains('popped')) el.remove(); }, (dur*1000)+200);
+            }
+
+            function spawnGem() {
+                if (miniTimerSec <= 0) return;
+                const area = document.getElementById('miniGameArea');
+                const el = document.createElement('span'); el.className = 'gem-item';
+                el.textContent = ['💎','💎','🟢','🔷','💠'][Math.floor(Math.random()*5)];
+                el.style.left = Math.random()*82+'%'; el.style.bottom = '-60px';
+                el.style.fontSize = (2.4+Math.random()*2.6)+'em';
+                const dur = 2.6+Math.random()*3.2; el.style.animationDuration = dur+'s';
+                el.addEventListener('pointerdown', (e)=>{ e.preventDefault(); if(el.classList.contains('popped')) return; el.classList.add('popped'); miniPopCount++; document.getElementById('miniPopCount').textContent = miniPopCount; soundPop(); setTimeout(()=>el.remove(),300); });
+                area.appendChild(el);
+                setTimeout(()=>{ if(!el.classList.contains('popped')) el.remove(); }, (dur*1000)+200);
+            }
+
+            function spawnStar() {
+                if (miniTimerSec <= 0) return;
+                const area = document.getElementById('miniGameArea');
+                const el = document.createElement('span'); el.className = 'star-item';
+                el.textContent = ['⭐','🌟','✨','💫','⭐'][Math.floor(Math.random()*5)];
+                el.style.left = Math.random()*82+'%'; el.style.bottom = '-60px';
+                el.style.fontSize = (2.3+Math.random()*2.5)+'em';
+                const dur = 2.7+Math.random()*3.0; el.style.animationDuration = dur+'s';
+                el.addEventListener('pointerdown', (e)=>{ e.preventDefault(); if(el.classList.contains('popped')) return; el.classList.add('popped'); miniPopCount++; document.getElementById('miniPopCount').textContent = miniPopCount; soundPop(); setTimeout(()=>el.remove(),300); });
+                area.appendChild(el);
+                setTimeout(()=>{ if(!el.classList.contains('popped')) el.remove(); }, (dur*1000)+200);
+            }
+
+            function endMiniGame() {
+                clearInterval(miniInterval); clearInterval(spawnInterval);
+                miniInterval = null; spawnInterval = null;
+                document.getElementById('miniGameArea').querySelectorAll('.bubble,.gem-item,.star-item').forEach(e => e.remove());
+                if (currentQuestionIndex >= 10) showResults();
+                else { renderQuestion(); showScreen('screenQuiz'); }
+            }
+
+            // ==================== RESULTS & CERTIFICATE ====================
+            function showResults() {
+                if (miniInterval) clearInterval(miniInterval);
+                if (spawnInterval) clearInterval(spawnInterval);
+                document.getElementById('resultsScore').textContent = score + ' / 10';
+                buildLeaderboard();
+                showScreen('screenResults');
+                if (score >= 8) soundCheer();
+                if (score === 10) { for(let i=0;i<5;i++) setTimeout(spawnConfetti, i*300); }
+            }
+
+            function buildLeaderboard() {
+                const lb = document.getElementById('leaderboardArea');
+                const fictional = ['Nadia','Karim','Yara','Tarek','Salma','Rami','Dina','Hassan','Mona'];
+                let data = [{name:studentName, score:score, isStudent:true}];
+                fictional.forEach(n => {
+                    if(n.toLowerCase()!==studentName.toLowerCase()){
+                        let s = Math.floor(Math.random()*6)+4;
+                        if(s===score && score<10) s = score + (Math.random()>0.5?1:-1);
+                        if(s<0) s=0; if(s>10) s=10;
+                        data.push({name:n, score:s, isStudent:false});
+                    }
+                });
+                data.sort((a,b)=>b.score-a.score);
+                let html='<h3 style="color:var(--emerald-light);text-align:center;letter-spacing:2px;">🏅 Explorer Leaderboard 🏅</h3>';
+                data.forEach((d,i)=>{
+                    let cls='',badge='🏅';
+                    if(i===0){cls='gold-row';badge='🥇';}else if(i===1){cls='silver-row';badge='🥈';}else if(i===2){cls='bronze-row';badge='🥉';}
+                    html+=`<div class="lb-row ${cls}"><span style="font-size:1.3em;font-weight:900;width:36px;text-align:center;">${badge}</span><span style="flex:1;font-weight:600;${d.isStudent?'color:#5dfc9e;font-weight:900;':'color:#e0e0e0;'}">${d.name}${d.isStudent?' 🧭':''}</span><span style="font-weight:800;color:var(--emerald-light);">${d.score}/10</span></div>`;
+                });
+                lb.innerHTML=html;
+            }
+
+            function showCertificateScreen() {
+                document.getElementById('certStudentName').textContent = studentName;
+                document.getElementById('certScore').textContent = score + ' / 10';
+                showScreen('screenCertificate');
+            }
+            function goToResultsFromCert() { showScreen('screenResults'); }
+            function printCertificate() {
+                const certDiv = document.getElementById('certificateContent').cloneNode(true);
+                const win = window.open('', '_blank', 'width=700,height=800');
+                win.document.write(`<!DOCTYPE html><html><head><title>Certificate - Mr. Akram</title><style>body{font-family:'Segoe UI',Arial;background:#0a0f1a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}.certificate{background:linear-gradient(135deg,#111b2a,#1a2a3a);border:6px double #2ecc71;border-radius:24px;padding:40px;text-align:center;max-width:500px;}h2{color:#5dfc9e;font-size:1.8em;}.student-name{font-size:2.5em;font-weight:900;}.cert-score{font-size:3.5em;color:#2ecc71;font-weight:900;}.signature{margin-top:30px;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;font-style:italic;color:#b0b8c6;}.signature strong{color:#5dfc9e;font-size:1.3em;font-style:normal;}</style></head><body>${certDiv.outerHTML}</body></html>`);
+                win.document.close(); setTimeout(()=>{ win.print(); },500);
+            }
+            function restartSameTopic() { if(currentTopicIndex>=0) startQuiz(currentTopicIndex); else goToTopics(); }
+
+            // ==================== EVENT BINDINGS ====================
+            document.getElementById('btnStartAdventure').addEventListener('click', goToNameEntry);
+            document.getElementById('btnConfirmName').addEventListener('click', confirmName);
+            document.getElementById('btnChangeName').addEventListener('click', goBackToWelcome);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+            document.getElementById('btnRetry').addEventListener('click', restartSameTopic);
+            document.getElementById('btnAllTopics').addEventListener('click', goToTopics);
+            document.getElementById('btnViewCertificate').addEventListener('click', showCertificateScreen);
+            document.getElementById('btnHome').addEventListener('click', goBackToWelcome);
+            document.getElementById('btnPrint').addEventListener('click', printCertificate);
+            document.getElementById('btnBackToResults').addEventListener('click', goToResultsFromCert);
+            document.getElementById('studentNameInput').addEventListener('keydown', (e) => { if(e.key==='Enter') confirmName(); });
+            buildTopicsGrid();
+            console.log('🧭 AID Math Explorer · Topics 3-1 to 3-7 ready!');
+        })();
+    </script>
+</body>
+</html>
